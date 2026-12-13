@@ -72,136 +72,136 @@ namespace Tests
     {
         GODOT_GENERATED_BODY();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PublicVirtualCall);
         AABB aabb_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PublicVirtualCall);
         Array array_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PublicVirtualCall);
         TypedArray<Resource> typed_array_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PublicVirtualCall);
         Basis basis_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PublicVirtualCall);
         bool bool_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PublicVirtualCall);
         Callable callable_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PublicVirtualCall);
         Color color_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, ProtectedVirtualCall);
         Dictionary dictionary_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, ProtectedVirtualCall);
         TypedDictionary<int, Resource> typed_dictionary_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, ProtectedVirtualCall);
         float float_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, ProtectedVirtualCall);
         real_t real_t_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, ProtectedVirtualCall);
         double double_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, ProtectedVirtualCall);
         int int_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, ProtectedVirtualCall);
         long long_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         NodePath node_path_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         Object* object_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         PackedByteArray packed_byte_array_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         PackedColorArray packed_color_array_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         PackedFloat32Array packed_float32_array_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         PackedFloat64Array packed_float64_array_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         PackedInt32Array packed_int32_array_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         PackedInt64Array packed_int64_array_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         PackedStringArray packed_string_array_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         PackedVector2Array packed_vector2_array_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         PackedVector3Array packed_vector3_array_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         PackedVector4Array packed_vector4_array_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         Plane plane_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         Projection projection_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         Quaternion quaternion_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         Rect2 rect2_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         Rect2i rect2i_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         Signal signal_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         String string_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         StringName string_name_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         Transform2D transform2D_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         Transform3D transform3D_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         Vector2 vector2_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         Vector2i vector2i_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         Vector3 vector3_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         Vector3i vector3i_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         Vector4 vector4_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         Vector4i vector4i_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         Node* node_function();
 
-        GODOT_FUNCTION(ScriptVirtual);
+        GODOT_FUNCTION(ScriptVirtual, PrivateVirtualCall);
         Ref<Resource> resource_function();
     };
 } // namespace Tests

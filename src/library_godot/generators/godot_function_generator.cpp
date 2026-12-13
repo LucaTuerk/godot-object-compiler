@@ -52,6 +52,8 @@ namespace GodotObjectCompiler
             {B<StringLiteralArgument>()[B<Literal>("")],
              B<GodotVirtualArgument>()[B<Identifier>(AssumedParameterValues::NoVirtual())]
                                       [B<Arguments>()],
+             B<GodotVirtualCallAccessSpecifierArgument>()[B<Identifier>(
+                 GodotVirtualCallAccessSpecifierArgument::PublicVirtualCall)][B<Arguments>()],
              B<GodotRpcModeArgument>()[B<Identifier>(AssumedParameterValues::Disabled())]
                                       [B<Arguments>()],
              B<GodotRpcSyncArgument>()[B<Identifier>(AssumedParameterValues::CallRemote())]
@@ -234,7 +236,7 @@ namespace GodotObjectCompiler
         }
 
         String macro = writer.get_string();
-        String virtual_name = format("_%s", p_bind_name.c_str());
+        String virtual_name = format("%s_virtual_call", p_bind_name.c_str());
         const String& virtual_caller_name = virtual_name;
 
         Ref<Arguments> arguments;
@@ -321,12 +323,19 @@ namespace GodotObjectCompiler
             virtual_call_arguments->B<Argument>()[B<Identifier>("return_value")];
         }
 
-        Ref<AccessSpecifier::Type> type = p_target_function->access_specifier_type();
+        Ref<GodotVirtualCallAccessSpecifierArgument> virtual_call_access_specifier_argument =
+            p_attribute->arguments()->find_child<GodotVirtualCallAccessSpecifierArgument>();
         GEN_ERR_COND(
-            type == nullptr, p_target_function, "Failed to get target function access specifier.");
+            !virtual_call_access_specifier_argument, p_attribute,
+            "Failed to find virtual call access specifier argument.");
+
+        AccessSpecifier::Type type;
+        GEN_ERR_COND(
+            !virtual_call_access_specifier_argument->get_specifier(type), p_attribute,
+            "Failed to get virtual call access specifier type.");
 
         Ref<Context> generated_target = nullptr;
-        switch (*type) {
+        switch (type) {
         case AccessSpecifier::PUBLIC: {
             generated_target = generated_public_members;
         } break;

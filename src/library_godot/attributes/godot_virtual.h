@@ -58,4 +58,27 @@ namespace GodotObjectCompiler
         Vector<Argument> get_arguments() override;
     };
 
+    class GodotVirtualCallAccessSpecifierArgument : public Argument
+    {
+        NODE_TYPE(GodotVirtualCallAccessSpecifierArgument);
+
+      public:
+        static inline const char* PublicVirtualCall = "PublicVirtualCall";
+        static inline const char* ProtectedVirtualCall = "ProtectedVirtualCall";
+        static inline const char* PrivateVirtualCall = "PrivateVirtualCall";
+
+        bool get_specifier(AccessSpecifier::Type& r_specifier) const;
+    };
+
+    class GodotVirtualCallAccessSpecifierParameterType : public IAttributeParameterType
+    {
+        PARAM_TYPE(
+            GodotVirtualCallAccessSpecifierParameterType, GodotVirtualCallAccessSpecifierArgument);
+
+      public:
+        String get_return_type() override;
+        Vector<String> get_value_names() override;
+        Vector<Argument> get_arguments() override;
+    };
+
 } // namespace GodotObjectCompiler
