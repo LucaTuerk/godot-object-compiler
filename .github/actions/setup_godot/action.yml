@@ -39,7 +39,7 @@ runs:
       shell: pwsh
       run: |
         curl -Lf https://github.com/godotengine/godot-builds/releases/download/${{inputs.version}}/Godot_v${{inputs.version}}_${{inputs.platform}}.exe.zip -o godot.zip
-        unzip godot.zip
+        Expand-Archive -LiteralPath godot.zip -DestinationPath .
         rm godot.zip
 
         mv Godot_v${{inputs.version}}_${{inputs.platform}}.exe godot.exe
