@@ -64,12 +64,56 @@ namespace GodotObjectCompiler
         return identifier->name != AssumedParameterValues::NoVirtual();
     }
 
+    bool
+    GodotVirtualCallAccessSpecifierArgument::get_specifier(AccessSpecifier::Type& r_specifier) const
+    {
+        const Ref<Identifier> identifier = find_child<Identifier>();
+        PANIC_COND(!identifier, "Invalid GodotVirtualCallAccessSpecifierArgument");
+
+        if (identifier->name == PublicVirtualCall) {
+            r_specifier = AccessSpecifier::Type::PUBLIC;
+            return true;
+        }
+
+        if (identifier->name == ProtectedVirtualCall) {
+            r_specifier = AccessSpecifier::Type::PROTECTED;
+            return true;
+        }
+
+        if (identifier->name == PrivateVirtualCall) {
+            r_specifier = AccessSpecifier::Type::PRIVATE;
+            return true;
+        }
+
+        return false;
+    }
+
     bool GodotVirtualArgument::is_required() const
     {
         const Ref<Identifier> identifier = find_child<Identifier>();
         PANIC_COND(!identifier, "Invalid GodotVirtualArgument");
 
         return identifier->name == AssumedParameterValues::ScriptVirtualRequired();
+    }
+
+    String GodotVirtualCallAccessSpecifierParameterType::get_return_type()
+    {
+        return "GOC_VirtualCallAccessSpecifier";
+    }
+
+    Vector<String> GodotVirtualCallAccessSpecifierParameterType::get_value_names()
+    {
+        return {
+            GodotVirtualCallAccessSpecifierArgument::PublicVirtualCall,
+            GodotVirtualCallAccessSpecifierArgument::ProtectedVirtualCall,
+            GodotVirtualCallAccessSpecifierArgument::PrivateVirtualCall,
+        };
+    }
+
+    Vector<IAttributeParameterType::Argument>
+    GodotVirtualCallAccessSpecifierParameterType::get_arguments()
+    {
+        return {};
     }
 
 } // namespace GodotObjectCompiler

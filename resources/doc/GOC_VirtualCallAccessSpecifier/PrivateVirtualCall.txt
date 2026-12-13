@@ -1,0 +1,1 @@
+Make the virtual call function generated for this function private to this class.

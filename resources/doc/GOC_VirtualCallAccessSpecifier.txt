@@ -1,0 +1,1 @@
+Define the access specifier for the virtual call (%NAME_virtual_call) function created for this function.

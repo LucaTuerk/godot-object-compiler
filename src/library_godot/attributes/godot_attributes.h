@@ -126,6 +126,7 @@ namespace GodotObjectCompiler
 
         ATTRIBUTE_REGISTER_PARAMETERS(StringLiteral)
         ATTRIBUTE_REGISTER_PARAMETERS(GodotVirtual);
+        ATTRIBUTE_REGISTER_PARAMETERS(GodotVirtualCallAccessSpecifier);
         ATTRIBUTE_REGISTER_PARAMETERS(GodotRpcMode);
         ATTRIBUTE_REGISTER_PARAMETERS(GodotRpcSync);
         ATTRIBUTE_REGISTER_PARAMETERS(GodotRpcTransferMode);
