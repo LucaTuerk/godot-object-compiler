@@ -1,7 +1,8 @@
 GOC_Virtual
 ^^^^^^^^^^^
 
-This parameter type is used to set if this function is overwritable in scripts within the GODOT_FUNCTION macros body.
+This parameter type is used to set if this function is overwritable in scripts. Generates a virtual call function
+(%NAME_virtual_call) to be used on the C++ side for script virtual functions.
 
 The following values are available:
 
