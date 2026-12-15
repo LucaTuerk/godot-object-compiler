@@ -34,12 +34,14 @@
 /**************************************************************************/
 
 #include "process.h"
+#include "library/library_context.h"
+#include "platform_info.h"
 #include "string_writer.h"
 
 namespace GodotObjectCompiler
 {
 
-#if defined(__linux__) || defined(__APPLE__)
+#if GOC_PLATFORM_LINUX || GOC_PLATFORM_MACOS
     int run_subprocess(const String& p_command, String& r_output)
     {
         r_output = "";
@@ -48,6 +50,7 @@ namespace GodotObjectCompiler
 
         const auto command = format("%s 2>&1", p_command.c_str());
 
+        PRINT_VERBOSE("Running command \"%s\"", p_command.c_str());
         FILE* pipe = popen(command.c_str(), "r");
 
         if (!pipe) {
@@ -60,11 +63,13 @@ namespace GodotObjectCompiler
         }
 
         r_output = writer.get_string();
+        PRINT_VERBOSE("Command output: \n%s", r_output.c_str());
+
         return pclose(pipe);
     }
 #endif
 
-#ifdef _WIN32
+#if GOC_PLATFORM_WINDOWS
     int run_subprocess(const String& p_command, String& r_output)
     {
         UNUSED(p_command);

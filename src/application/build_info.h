@@ -45,5 +45,6 @@ namespace GodotObjectCompiler
         static const int major_version;
         static const int minor_version;
         static const int patch_version;
+        static const bool released;
     };
 } // namespace GodotObjectCompiler

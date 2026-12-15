@@ -46,6 +46,8 @@ namespace GodotObjectCompiler
 
     Vector<Path> directory_entries(const Path& p_path);
 
+    bool directory_empty(const Path& p_path);
+
     String read_file(const Path& p_path);
 
     Vector<String> read_lines(const Path& p_path);
