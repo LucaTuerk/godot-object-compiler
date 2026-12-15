@@ -86,12 +86,18 @@ namespace GodotObjectCompiler
         return data.u8string();
     }
 
-    String Path::cwd_relative_string() const
+    String Path::relative_string(const Path& p_parent) const
     {
-        if (!path_is_descendant(path_cwd(), *this)) {
+        if (!path_is_descendant(p_parent, *this)) {
             return string();
         }
-        return string_replace(string(), path_cwd().string(), ".");
+
+        return string_replace(string(), p_parent.string(), ".");
+    }
+
+    String Path::cwd_relative_string() const
+    {
+        return relative_string(path_cwd());
     }
 
     const char* Path::c_str() const
