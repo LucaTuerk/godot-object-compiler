@@ -79,7 +79,7 @@ namespace GodotObjectCompiler
         if (const int result = run_subprocess(
                 format(
                     "git -C %s submodule add %s %s", p_path.c_str(), p_repo.c_str(),
-                    p_submodule_path.c_str()),
+                    p_submodule_path.relative_string(p_path).c_str()),
                 output);
             result == 0) {
             print(output);

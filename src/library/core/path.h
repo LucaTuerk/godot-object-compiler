@@ -61,6 +61,8 @@ namespace GodotObjectCompiler
 
         String string() const;
 
+        String relative_string(const Path& p_parent) const;
+
         String cwd_relative_string() const;
 
         const char* c_str() const;
