@@ -155,13 +155,23 @@ GODOT_GENERATED_GLOBAL();
 
 # Usage
 
-godot-object-compiler ships with integrations for [CMake](https://godot-object-compiler.readthedocs.io/latest/integrations/CMake.html)
-and [SCons](https://godot-object-compiler.readthedocs.io/latest/integrations/SConstruct.html). The tools can be dumped
-into a local folder by calling godot-object-compilers `init tools` program with a local path argument.
+godot-object-compiler can directly init extensions using the CMake build system with the following command.
 
 ```cmd
-goc init tools tools
+goc init extension <folder>
 ```
+
+You can then run the build the usual way.
+
+```cmd
+mkdir build
+cd build
+cmake ..
+cmake --build . 
+```
+
+The required goc binary will be downloaded into the tools folder of the generated
+extension. This allows you to share the extension with others who do not have godot-object-compiler set up.
 
 ## Command Line Usage
 

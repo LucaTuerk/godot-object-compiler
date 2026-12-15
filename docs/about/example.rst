@@ -133,10 +133,11 @@ You can then run the build the usual way.
 .. code-block:: sh
 
     $ mkdir build
+    $ cd build
     $ cmake ..
     $ cmake --build .
 
-The generated CMakeLists.txt will automatically download the required goc binary into the tools folder of the generated
+The required goc binary will be downloaded into the tools folder of the generated
 extension. This allows you to share the extension with others who do not have godot-object-compiler set up.
 
 SConstruct Integration
