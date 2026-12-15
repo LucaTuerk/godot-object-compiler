@@ -129,7 +129,7 @@ namespace GodotObjectCompiler
         }
 #endif
 
-        auto apply_replacement = [name, api_version](String& p_content) {
+        auto apply_replacement = [&name, &api_version](String& p_content) {
             string_reinplace(p_content, extension_name_replace_key, name);
             string_reinplace(p_content, api_version_replace_key, api_version);
 
