@@ -90,5 +90,13 @@ The following values are available:
 +--------------------------+----------------------------+
 | HintOneshot              | No documentation available |
 +--------------------------+----------------------------+
+| HintGroupEnable          | No documentation available |
++--------------------------+----------------------------+
+| HintInputName            | No documentation available |
++--------------------------+----------------------------+
+| HintFilePath             | No documentation available |
++--------------------------+----------------------------+
+| HintAudioBus             | No documentation available |
++--------------------------+----------------------------+
 | HintMax                  | No documentation available |
 +--------------------------+----------------------------+

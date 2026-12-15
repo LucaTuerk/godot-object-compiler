@@ -60,7 +60,8 @@ target_include_directories(${LIBNAME}
         ${CMAKE_CURRENT_LIST_DIR}/src
 )
 
-include(cmake/autogoc.cmake)
+include(tools/autogoc.cmake)
+setup_godot_object_compiler(GOC_VERSION ${CMAKE_CURRENT_LIST_DIR}/tools)
 target_autogoc(${LIBNAME} ${CMAKE_CURRENT_LIST_DIR}/src)
 
 # Fetch a list of the xml files to use for documentation and add to our target

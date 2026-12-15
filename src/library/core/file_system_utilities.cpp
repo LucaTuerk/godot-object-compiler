@@ -289,6 +289,11 @@ namespace GodotObjectCompiler
         return result;
     }
 
+    bool directory_empty(const Path& p_path)
+    {
+        return directory_entries(p_path).size() == 0;
+    }
+
     bool path_is_descendant(const Path& p_possible_ancestor, const Path& p_possible_child)
     {
         const auto ancestor = path_absolute(p_possible_ancestor).path();

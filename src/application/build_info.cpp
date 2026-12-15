@@ -41,4 +41,5 @@ namespace GodotObjectCompiler
     const int BuildInfo::minor_version = 3;
     const int BuildInfo::patch_version = 0;
     const char* BuildInfo::version_name = "Catastrophic Catmull";
+    const bool BuildInfo::released = false;
 } // namespace GodotObjectCompiler

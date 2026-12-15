@@ -56,7 +56,7 @@ namespace GodotObjectCompiler
 
         Ref<CommandLineArgument> godot_api_version = CommandLineArgument::defaulted(
             CommandLineArgumentParsers::String, "godot_api_version", "GV",
-            "The godot api version to use.", "4.7");
+            "The godot api version to use.", "4.8");
 
         [[nodiscard]] Vector<Ref<CommandLineArgument>> get_arguments() const override
         {

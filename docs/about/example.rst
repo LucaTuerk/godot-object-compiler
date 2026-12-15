@@ -15,7 +15,7 @@ Classes
     class ExampleNode : public Node3D {
         GODOT_GENERATED_BODY();ş
     };
-    
+
 A class can be marked as a godot class so it is considered by the generators. Within the class body we add a generated body macro. This hook is used by godot-object-compiler to inject definitions into the class, such as getters and setters and other additional methods.
 
 Check out :doc:`../macros/GODOT_CLASS` and :doc:`../macros/GODOT_GENERATED_BODY` for more information.
@@ -23,7 +23,7 @@ Check out :doc:`../macros/GODOT_CLASS` and :doc:`../macros/GODOT_GENERATED_BODY`
 Properties
 ~~~~~~~~~~
 
-Next we might want to expose a bunch of properties. If needed we can always provide our own property hints and property usages within the macro parameters. 
+Next we might want to expose a bunch of properties. If needed we can always provide our own property hints and property usages within the macro parameters.
 
 .. code-block:: C++
 
@@ -34,7 +34,7 @@ Next we might want to expose a bunch of properties. If needed we can always prov
     float range;
 
 .. NOTE::
-    
+
     godot-object-compiler provides convenience functions for all possible hint and usage values parsed directly from the godot-cpp library your linking to.
 
 While properties are always public within the engine, we can modify the access specifier of the generated getters and setters for access within our extension.
@@ -122,29 +122,35 @@ Check out :doc:`../macros/GODOT_ENUM` and :doc:`../macros/GODOT_GENERATED_GLOBAL
 Usage
 ~~~~~
 
-godot-object-compiler currently ships with integrations for CMake. The tools can be dumped into a local folder by calling godot-object-compilers init_tools program with a local path argument.
+godot-object-compiler can directly init extensions using the CMake build system with the following command.
 
 .. code-block:: sh
 
-    $ goc init_tools tools
+    $ goc init extension <folder>
 
-CMake Integration
-^^^^^^^^^^^^^^^^^
+You can then run the build the usual way.
 
-Include the tools file in your CMakeLists.txt and activate godot-object-compiler generator for your GDExtension target by specifying the target name the and sources root directory. godot-object-compiler will then generate the bindings code for your targets source files.
+.. code-block:: sh
 
-.. code-block:: CMake
+    $ mkdir build
+    $ cmake ..
+    $ cmake --build .
 
-    #using example paths
-    include(tools/autogoc.cmake)
-    target_autogoc(${TARGET} src) 
-
-Check out :doc:`../integrations/CMake` for more information.
+The generated CMakeLists.txt will automatically download the required goc binary into the tools folder of the generated
+extension. This allows you to share the extension with others who do not have godot-object-compiler set up.
 
 SConstruct Integration
 ^^^^^^^^^^^^^^^^^^^^^^
 
-tbd
+godot-object-compiler also comes with SCons scripts if this is your preferred build system. The tools can be written to a local
+folder using:
+
+.. code-block:: sh
+
+    $ goc init tools <folder>
+
+Support for SCons is not up to par with the CMake implementation and should be seen as an example implementation. If you improved
+the scripts feel invited to open a PR.
 
 Check out :doc:`../integrations/SConstruct` for more information.
 

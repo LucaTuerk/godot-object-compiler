@@ -34,6 +34,7 @@
 /**************************************************************************/
 
 #include "process.h"
+#include "library/library_context.h"
 #include "platform_info.h"
 #include "string_writer.h"
 
@@ -49,6 +50,7 @@ namespace GodotObjectCompiler
 
         const auto command = format("%s 2>&1", p_command.c_str());
 
+        PRINT_VERBOSE("Running command \"%s\"", p_command.c_str());
         FILE* pipe = popen(command.c_str(), "r");
 
         if (!pipe) {
@@ -61,6 +63,8 @@ namespace GodotObjectCompiler
         }
 
         r_output = writer.get_string();
+        PRINT_VERBOSE("Command output: \n%s", r_output.c_str());
+
         return pclose(pipe);
     }
 #endif

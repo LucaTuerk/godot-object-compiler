@@ -35,11 +35,16 @@
 
 #include "init_extension.h"
 
+#include "application/build_info.h"
+#include "application/programs/program.h"
 #include "init_tools.h"
 #include "library/core/file_system_utilities.h"
+#include "library/core/path.h"
 #include "library/core/permissions.h"
 #include "library/core/process.h"
 #include "library/core/resources.h"
+#include "library/core/string_utilities.h"
+#include "library/core/string_writer.h"
 
 namespace GodotObjectCompiler
 {
@@ -47,6 +52,7 @@ namespace GodotObjectCompiler
     const auto tools_path = "res:/tools";
     const auto extension_name_replace_key = "EXTENSION_NAME";
     const auto api_version_replace_key = "GOC_GODOTCPP_API_VERSION";
+    const auto version_replace_key = "GOC_VERSION";
 
 #ifndef TESTS_ENABLED
     bool git_exists()
@@ -61,11 +67,20 @@ namespace GodotObjectCompiler
         return run_subprocess("git status", _) == 0;
     }
 
-    bool git_submodule_add(const String& p_repo, const Path& p_path)
+    bool git_init(const Path& p_path)
+    {
+        String _;
+        return run_subprocess(format("git init %s", p_path.c_str()), _) == 0;
+    }
+
+    bool git_submodule_add(const String& p_repo, const Path& p_submodule_path, const Path& p_path)
     {
         String output;
         if (const int result = run_subprocess(
-                format("git submodule add %s %s", p_repo.c_str(), p_path.c_str()), output);
+                format(
+                    "git -C %s submodule add %s %s", p_path.c_str(), p_repo.c_str(),
+                    p_submodule_path.c_str()),
+                output);
             result == 0) {
             print(output);
             return true;
@@ -92,16 +107,24 @@ namespace GodotObjectCompiler
         const auto api_version = arguments->godot_api_version->get<String>();
         Permissions::instance()->add_write_path(path);
 
+        PROG_ERR_COND(
+            filesystem_exists(path) && !directory_empty(path),
+            "Extension directory \"%s\" exists and is not empty. Can not initialize extension.",
+            path.c_str());
+
 #ifndef TESTS_ENABLED
         if (const auto godot_cpp_git = arguments->godot_cpp_git->get<String>();
             !godot_cpp_git.empty()) {
             PROG_ERR_COND(!git_exists(), "Tried to checkout godot-cpp but git was not found.");
+
+            if (!is_git_repository()) {
+                PROG_ERR_COND(
+                    !git_init(path), "Failed to initialize git repository at path \"%s\".",
+                    path.c_str());
+            }
+
             PROG_ERR_COND(
-                !is_git_repository(),
-                "Tried to checkout godot-cpp as a submodule but \"%s\" is not a git repository",
-                path_cwd().c_str());
-            PROG_ERR_COND(
-                !git_submodule_add(godot_cpp_git, path / "godot-cpp"),
+                !git_submodule_add(godot_cpp_git, path / "godot-cpp", path),
                 "Failed to checkout godot-cpp submodule.");
         }
 #endif
@@ -109,6 +132,13 @@ namespace GodotObjectCompiler
         auto apply_replacement = [name, api_version](String& p_content) {
             string_reinplace(p_content, extension_name_replace_key, name);
             string_reinplace(p_content, api_version_replace_key, api_version);
+
+            String version = BuildInfo::released
+                                 ? format(
+                                       "v%d.%d.%d", BuildInfo::major_version,
+                                       BuildInfo::minor_version, BuildInfo::patch_version)
+                                 : "nightly";
+            string_reinplace(p_content, version_replace_key, version);
         };
 
         for (const auto& resource : Resources::instance()->resources_recursive(template_path)) {
@@ -128,14 +158,37 @@ namespace GodotObjectCompiler
             }
 
             auto content = Resources::instance()->load_text_resource(tool);
-            auto file_path = path / "cmake" / path_relative(tool, tools_path);
+            auto file_path = path / "tools" / path_relative(tool, tools_path);
             FileWriter writer(file_path);
             writer.write(content);
         }
 
         {
-            FileWriter writer(path / "cmake" / ".gdignore");
+            FileWriter writer(path / ".gitignore");
+            writer.write(R"(
+# Build directories
+build/
+cmake-build-*/
+
+# Shared library files (extensions)
+*.so
+*.dy
+*.wasm
+*.dll
+)");
+        }
+
+        {
+            FileWriter writer(path / "tools" / ".gdignore");
             writer.write("");
+        }
+
+        {
+            FileWriter writer(path / "tools" / ".gitignore");
+            writer.write(R"(
+# Ignore downloaded goc binaries
+goc*
+)");
         }
 
         return ProgramError::OK;
