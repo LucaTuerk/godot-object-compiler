@@ -236,8 +236,8 @@ namespace GodotObjectCompiler
         }
 
         String macro = writer.get_string();
-        String virtual_name = format("%s_virtual_call", p_bind_name.c_str());
-        const String& virtual_caller_name = virtual_name;
+        String virtual_name = format("_%s", p_bind_name.c_str());
+        String virtual_caller_name = format("%s_virtual_call", p_bind_name.c_str());
 
         Ref<Arguments> arguments;
         Ref<Function> gdvirtual = B<Function>()[{
