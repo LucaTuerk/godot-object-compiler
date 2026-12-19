@@ -213,7 +213,9 @@ namespace GodotObjectCompiler
         const char* p_function_name, const char* p_type, const String& p_generated_header,
         const String& p_generated_source)
     {
-        String virtual_name = format("%s_virtual_call", p_function_name);
+        String virtual_name = format("_%s", p_function_name);
+        String virtual_caller_name = format("%s_virtual_call", p_function_name);
+
         if (get_line_that_contains(p_generated_source, {"GDVIRTUAL_BIND", virtual_name}).empty()) {
             fmt_print_err("Virtual bind for \"%s\" not found in source", p_function_name);
             return false;
@@ -228,6 +230,18 @@ namespace GodotObjectCompiler
         if (get_line_that_contains(p_generated_header, {"GDVIRTUAL", virtual_name, p_type})
                 .empty()) {
             fmt_print_err("Virtual definition for \"%s\" not found in header", p_function_name);
+            return false;
+        }
+
+        if (get_line_that_contains(p_generated_header, {virtual_caller_name}).empty()) {
+            fmt_print_err(
+                "Virtual caller definition for \"%s\" not found in header", p_function_name);
+            return false;
+        }
+
+        if (get_line_that_contains(p_generated_source, {virtual_caller_name}).empty()) {
+            fmt_print_err(
+                "Virtual caller implementation for \"%s\" not found in source", p_function_name);
             return false;
         }
 
