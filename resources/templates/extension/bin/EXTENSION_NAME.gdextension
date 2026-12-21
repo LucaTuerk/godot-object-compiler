@@ -4,7 +4,7 @@ entry_symbol = "EXTENSION_NAME_init"
 compatibility_minimum = "GOC_GODOTCPP_API_VERSION"
 reloadable = false
 
-[raries]
+[libraries]
 macos.single.debug = "./macos/EXTENSION_NAME.macos.template_debug.dy"
 macos.double.debug = "./macos/EXTENSION_NAME.macos.template_debug.double.dy"
 macos.single.release = "./macos/EXTENSION_NAME.macos.template_release.dy"
